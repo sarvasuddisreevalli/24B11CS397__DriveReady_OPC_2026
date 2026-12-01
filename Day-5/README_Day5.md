@@ -1,11 +1,13 @@
 # Agentic AI — Day 5
 
+**Author:** Sreevalli Sarvasuddi (`24B11CS397`)
+
 ## Overview
-This notebook equips the **NovaTech Device Repair Lab** assistant with vector-based FAQ retrieval (RAG) and conversational memory using ChromaDB and LangGraph checkpointers.
+This notebook equips the **ZenPaws Pet Care Studio** assistant with vector-based FAQ retrieval (RAG) and conversational memory using ChromaDB and LangGraph checkpointers.
 
 ## What you'll work on
 - Set up an embedded vector database with `chromadb`.
-- Populate a comprehensive knowledge base of NovaTech policies (warranty coverage, turnaround time, data privacy, doorstep pickup, diagnostic fees, parts quality, payment methods, cancellation).
+- Populate a comprehensive knowledge base of ZenPaws policies (coat-care guarantee, session duration, stress-free handling, doorstep pickup, wellness check fees, shampoo quality, payment methods, cancellation).
 - Implement a `search_faq` tool to retrieve semantic search matches from the ChromaDB collection.
 - Integrate conversational memory using LangGraph's `InMemorySaver` checkpointer.
 - Combine catalog tools (`get_price`, `is_open`, `log_booking`) with the retrieval tool (`search_faq`).

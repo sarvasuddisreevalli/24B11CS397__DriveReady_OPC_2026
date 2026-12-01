@@ -1,15 +1,17 @@
 # Agentic AI — Day 2
 
+**Author:** Sreevalli Sarvasuddi (`24B11CS397`)
+
 ## Overview
-This notebook expands the **NovaTech Device Repair Lab** assistant using an OpenAI-compatible client interface connected to Groq. It introduces core Python data structures, dictionary queries, booking models, and JSON serialization.
+This notebook expands the **ZenPaws Pet Care Studio** assistant using an OpenAI-compatible client interface connected to Groq. It introduces core Python data structures, dictionary queries, booking models, and JSON serialization.
 
 ## What you'll work on
 - Install and initialize the `openai` Python client configured with Groq base URL and credentials.
-- Set up a system prompt containing NovaTech's service offerings and operational rules.
-- Maintain a repair service price catalog (`SERVICES`) using Python dictionaries.
+- Set up a system prompt containing ZenPaws' service offerings and operational rules.
+- Maintain a grooming service price catalog (`SERVICES`) using Python dictionaries.
 - Read catalog values safely with dictionary key lookups and `.get()` fallbacks.
-- Represent customer service bookings using structured dictionaries.
-- Compute service booking totals based on service fee and device quantity.
+- Represent customer pet-care bookings using structured dictionaries.
+- Compute booking totals based on service fee and number of pets.
 - Convert dictionaries to JSON strings (`json.dumps`) and parse JSON back into Python objects (`json.loads`).
 - Write reusable calculation helper functions (`get_price`) wrapped with logging decorators.
 - Implement multi-turn conversational chat loops with error handling for API connection errors and rate limits.
@@ -26,7 +28,7 @@ This notebook expands the **NovaTech Device Repair Lab** assistant using an Open
 4. Interact with the multi-turn chat assistant.
 
 ## Learning outcome
-You will understand how an LLM client operates alongside standard Python data structures, JSON serialization, and defensive error-handling logic to manage repair estimates and booking requests.
+You will understand how an LLM client operates alongside standard Python data structures, JSON serialization, and defensive error-handling logic to manage grooming estimates and booking requests.
 
 ## Notes
 Prices and service categories are illustrative demonstration data. Always check model parameters and provider availability before running in production.

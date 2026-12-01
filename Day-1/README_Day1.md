@@ -1,13 +1,15 @@
 # Agentic AI — Day 1
 
+**Author:** Sreevalli Sarvasuddi (`24B11CS397`)
+
 ## Overview
-This notebook introduces an LLM-powered customer service assistant for **NovaTech Device Repair Lab** using Groq and LangChain's Groq integration.
+This notebook introduces an LLM-powered customer service assistant for **ZenPaws Pet Care Studio** using Groq and LangChain's Groq integration.
 
 ## What you'll work on
 - Install and import `langchain_groq`.
 - Configure the Groq API key using Google Colab Secrets (`GROQ_API_KEY`).
 - Initialize a `ChatGroq` model with temperature controls.
-- Define a system prompt containing repair shop facts (standard turnaround, warranty, diagnostic policy) and response rules.
+- Define a system prompt containing studio facts (standard session duration, organic care guarantee, wellness check policy) and response rules.
 - Create an `ask()` helper function to send user questions to the model.
 - Test prompt safety and guardrails using Meta's Prompt Guard model (`meta-llama/llama-prompt-guard-2-22m`).
 
@@ -27,4 +29,4 @@ This notebook introduces an LLM-powered customer service assistant for **NovaTec
 You will understand how to establish a connection to a high-speed chat model, guide its persona and business boundary logic via a system prompt, and verify input safety with guardrail models.
 
 ## Notes
-The repair services, turnaround times, and pricing are demonstration data for NovaTech Device Repair Lab. Never hardcode or expose production API keys in source control or notebook outputs.
+The grooming services, session durations, and pricing are demonstration data for ZenPaws Pet Care Studio. Never hardcode or expose production API keys in source control or notebook outputs.

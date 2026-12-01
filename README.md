@@ -1,6 +1,9 @@
-# Agentic AI — Hands-on Course
+# Agentic AI — Hands-on Course (DriveReady OPC 2026)
 
-Welcome to the **Agentic AI** hands-on curriculum. Throughout this course, you build an intelligent, production-style customer service and booking assistant for **NovaTech Device Repair Lab** — a modern electronics and gadget repair center.
+**Author:** Sreevalli Sarvasuddi  
+**Roll Number:** `24B11CS397`  
+
+Welcome to my **Agentic AI** hands-on repository. Across Days 1–7, this project builds a complete, production-style customer service and booking assistant for **ZenPaws Pet Care Studio** — a modern pet grooming and wellness center.
 
 ---
 
@@ -18,11 +21,11 @@ Welcome to the **Agentic AI** hands-on curriculum. Throughout this course, you b
 
 ---
 
-## 🏢 Domain Example: NovaTech Device Repair Lab
-The curriculum is unified around **NovaTech Device Repair Lab**:
-- **Services & Pricing**: Screen replacement (Rs 2,500), Battery replacement (Rs 1,200), Diagnostic check (Rs 300, waived upon repair).
-- **Shop Timings**: Monday–Saturday: 9:00 AM – 8:00 PM, Sunday: 10:00 AM – 5:00 PM.
-- **Policies**: 90-day warranty on replaced parts, standard 24–48 hour turnaround, doorstep pickup within 10 km (free over Rs 2,500), zero data wiping during hardware repairs.
+## 🐾 Domain Example: ZenPaws Pet Care Studio
+All seven days are unified around **ZenPaws Pet Care Studio**:
+- **Services & Pricing**: Full grooming (Rs 1,800), Bath and brush (Rs 900), Wellness check (Rs 500, waived upon full grooming).
+- **Studio Timings**: Monday–Saturday: 9:00 AM – 7:00 PM, Sunday: 10:00 AM – 4:00 PM.
+- **Policies**: 7-day coat-care guarantee with vet-approved organic shampoos, 2–3 hour standard session turnaround, doorstep pet pickup within 8 km (free over Rs 1,500), and stress-free cage-free handling.
 
 ---
 

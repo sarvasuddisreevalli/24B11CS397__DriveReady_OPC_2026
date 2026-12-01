@@ -2,7 +2,7 @@
 Break-It-On-Purpose Experiment (Day 7 Lab)
 
 Objective:
-Move `save_order` ABOVE `interrupt()` in the approval node, approve once,
+Move `save_booking` ABOVE `interrupt()` in the approval node, approve once,
 and count the rows in the file. Explain why this happens, and confirm why
 saving must strictly occur in the operations node AFTER approval.
 """
@@ -13,10 +13,11 @@ import uuid
 from langgraph.graph import StateGraph, START, END
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import interrupt, Command
-from tools import save_order
-from graph import RepairState, sales, after_approval, decline
+from tools import save_booking
+from graph import StudioState, intake, after_approval, decline
 
-BREAK_CSV = "data/break_test_orders.csv"
+BREAK_CSV = "data/break_test_bookings.csv"
+
 
 def count_rows(path: str = BREAK_CSV) -> int:
     if not os.path.exists(path):
@@ -25,34 +26,37 @@ def count_rows(path: str = BREAK_CSV) -> int:
         rows = list(csv.reader(f))
         return max(0, len(rows) - 1) if rows else 0
 
-def buggy_owner_approval(state: RepairState) -> dict:
+
+def buggy_owner_approval(state: StudioState) -> dict:
     """
     INTENTIONALLY BUGGY NODE:
-    save_order() is executed BEFORE interrupt()!
+    save_booking() is executed BEFORE interrupt()!
     """
-    b = state.get("booking") or state.get("order", {})
-    
-    # ❌ BUG: Side effect executed before approval!
-    print("   [!] Executing save_order() inside buggy_owner_approval...")
-    save_order(b, path=BREAK_CSV)
-    
+    b = state.get("booking", {})
+
+    # BUG: Side effect executed before approval!
+    print("   [!] Executing save_booking() inside buggy_owner_approval...")
+    save_booking(b, path=BREAK_CSV)
+
     # Pause graph and request human authorization
     decision = interrupt({
-        "question": "Approve this repair booking?",
+        "question": "Approve this grooming booking?",
         "booking": b,
     })
-    
+
     return {"approved": str(decision).strip().lower() in ("yes", "y")}
 
-def buggy_operations(state: RepairState) -> dict:
-    b = state.get("booking") or state.get("order", {})
+
+def buggy_operations(state: StudioState) -> dict:
+    b = state.get("booking", {})
     return {
         "reply": f"Confirmed, {b['name']}! {b['qty']} x {b['service']} scheduled for {b['date']}."
     }
 
+
 def run_break_experiment():
     print("=" * 70)
-    print(" EXPERIMENT: Break It On Purpose (Moving save_order above interrupt)")
+    print(" EXPERIMENT: Break It On Purpose (Moving save_booking above interrupt)")
     print("=" * 70)
 
     # 1. Clean up old test file
@@ -60,18 +64,18 @@ def run_break_experiment():
         os.remove(BREAK_CSV)
 
     # 2. Build the intentionally flawed graph
-    builder = StateGraph(RepairState)
-    builder.add_node("sales", sales)
+    builder = StateGraph(StudioState)
+    builder.add_node("intake", intake)
     builder.add_node("buggy_owner_approval", buggy_owner_approval)
     builder.add_node("buggy_operations", buggy_operations)
     builder.add_node("decline", decline)
 
-    builder.add_edge(START, "sales")
-    builder.add_edge("sales", "buggy_owner_approval")
+    builder.add_edge(START, "intake")
+    builder.add_edge("intake", "buggy_owner_approval")
     builder.add_conditional_edges(
         "buggy_owner_approval",
         after_approval,
-        {"operations": "buggy_operations", "decline": "decline"}
+        {"operations": "buggy_operations", "decline": "decline"},
     )
     builder.add_edge("buggy_operations", END)
     builder.add_edge("decline", END)
@@ -81,7 +85,7 @@ def run_break_experiment():
     # 3. Step 1: Initial invocation (up to interrupt)
     thread_id = f"break-test-{uuid.uuid4()}"
     config = {"configurable": {"thread_id": thread_id}}
-    msg = "I am Ravi, 2 screen replacements for tomorrow"
+    msg = "I am Karthik, 2 full grooming sessions for tomorrow"
 
     print("\n--- Step 1: Invoking graph until interrupt() ---")
     res1 = buggy_graph.invoke({"message": msg}, config)
@@ -89,7 +93,7 @@ def run_break_experiment():
     rows_at_pause = count_rows()
     print(f"-> Graph reached interrupt: {'__interrupt__' in res1}")
     print(f"-> Row count in file BEFORE owner even approved: {rows_at_pause} row(s)")
-    assert rows_at_pause == 1, "save_order executed prematurely before owner answered!"
+    assert rows_at_pause == 1, "save_booking executed prematurely before owner answered!"
 
     # 4. Step 2: Resume with 'yes'
     print("\n--- Step 2: Resuming graph with Command(resume='yes') ---")
@@ -105,15 +109,15 @@ def run_break_experiment():
     print(" EXPLANATION OF WHAT HAPPENED:")
     print("=" * 70)
     print("1. PREMATURE WRITE:")
-    print("   When graph.invoke() ran, buggy_owner_approval executed save_order() BEFORE")
-    print("   interrupt(). The order was saved to disk before the owner even said yes!")
-    print("   If the owner later rejected ('no'), that unapproved order would permanently")
+    print("   When graph.invoke() ran, buggy_owner_approval executed save_booking() BEFORE")
+    print("   interrupt(). The booking was saved to disk before the owner even said yes!")
+    print("   If the owner later rejected ('no'), that unapproved booking would permanently")
     print("   remain in the database.")
     print()
     print("2. DUPLICATE WRITE ON RESUME:")
     print("   When graph.invoke(Command(resume='yes')) is called, LangGraph loads the checkpoint")
     print("   and RE-EXECUTES the paused node from its first line!")
-    print("   Because save_order() was placed before interrupt(), it ran a SECOND time during")
+    print("   Because save_booking() was placed before interrupt(), it ran a SECOND time during")
     print("   node replay, creating a duplicate row in the CSV file for a single customer booking.")
     print()
     print("3. ARCHITECTURAL FIX:")
@@ -122,6 +126,7 @@ def run_break_experiment():
     print("   All state modifications and persistence must happen in a downstream node")
     print("   (operations) reached ONLY via an edge conditioned on state['approved'] == True.")
     print("=" * 70 + "\n")
+
 
 if __name__ == "__main__":
     run_break_experiment()

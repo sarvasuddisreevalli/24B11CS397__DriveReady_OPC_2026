@@ -1,16 +1,18 @@
 # Agentic AI — Day 4
 
+**Author:** Sreevalli Sarvasuddi (`24B11CS397`)
+
 ## Overview
-This notebook introduces tool-calling agents for **NovaTech Device Repair Lab**. The agent dynamically determines when and how to invoke structured Python tools to fetch service pricing, check business hours, and record service bookings.
+This notebook introduces tool-calling agents for **ZenPaws Pet Care Studio**. The agent dynamically determines when and how to invoke structured Python tools to fetch service pricing, check business hours, and record grooming bookings.
 
 ## What you'll work on
 - Install dependencies: `langchain`, `langchain-groq`, `gspread`, `pydantic`.
-- Define repair catalog pricing (`SERVICES`) and weekly store hours (`HOURS`).
+- Define grooming catalog pricing (`SERVICES`) and weekly studio hours (`HOURS`).
 - Use Pydantic's `BaseModel` and `Field` to define a strongly-typed schema for `Booking`.
 - Expose Python functions as LangChain tools with the `@tool` decorator:
-  - `get_price(service, qty)`: Computes exact total repair pricing.
-  - `is_open(day)`: Returns lab operating hours for any day of the week.
-  - `log_booking(name, service, qty, date, express)`: Persists confirmed repair bookings.
+  - `get_price(service, qty)`: Computes exact total grooming pricing.
+  - `is_open(day)`: Returns studio operating hours for any day of the week.
+  - `log_booking(name, service, qty, date, express)`: Persists confirmed grooming bookings.
 - Create an agent with `create_agent` instructed to utilize tools for factual queries.
 - Inspect the agent's internal reasoning and tool execution traces using `pretty_print()`.
 

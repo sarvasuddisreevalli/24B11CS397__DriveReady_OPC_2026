@@ -2,11 +2,12 @@ import uuid
 from langgraph.types import Command
 from graph import graph
 
+
 def run_app():
     print("=" * 65)
-    print("  NovaTech Device Repair Lab - Interactive Customer & Approval CLI")
+    print("  ZenPaws Pet Care Studio - Interactive Booking & Approval CLI")
     print("=" * 65)
-    print("Type your repair request (e.g. 'I am Ravi, 2 battery replacements for tomorrow').")
+    print("Type your booking request (e.g. 'I am Karthik, 2 bath and brush sessions for tomorrow').")
     print("Type 'quit' or 'exit' to stop.\n")
 
     while True:
@@ -32,8 +33,8 @@ def run_app():
             # Check if execution paused at the human-in-the-loop approval node
             if "__interrupt__" in result:
                 interrupt_val = result["__interrupt__"][0].value
-                booking = interrupt_val.get("booking") or interrupt_val.get("order", {})
-                service_desc = booking.get("service") or booking.get("item", "service")
+                booking = interrupt_val.get("booking", {})
+                service_desc = booking.get("service", "service")
 
                 print("\n" + "-" * 50)
                 print(" [OWNER APPROVAL REQUEST]")
@@ -50,8 +51,9 @@ def run_app():
             print("\nBot:", result.get("reply", "No reply generated."))
 
         except Exception as e:
-            print(f"\nBot: Sorry, I couldn't process that booking. Please specify your name, service, and preferred date.")
+            print("\nBot: Sorry, I couldn't process that booking. Please specify your name, service, and preferred date.")
             print(f"     (Validation note: {e})")
+
 
 if __name__ == "__main__":
     run_app()

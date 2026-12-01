@@ -1,15 +1,17 @@
 # Agentic AI — Day 6
 
+**Author:** Sreevalli Sarvasuddi (`24B11CS397`)
+
 ## Overview
-This notebook demonstrates building an end-to-end multi-agent message classification and conditional routing workflow with **LangGraph** for **NovaTech Device Repair Lab**.
+This notebook demonstrates building an end-to-end multi-agent message classification and conditional routing workflow with **LangGraph** for **ZenPaws Pet Care Studio**.
 
 ## What you'll work on
 - Initialize `ChatGroq` with structured output capabilities.
 - Define a structured Pydantic `Intent` model with categories:
-  - `booking`: Customer wants to schedule or book a device repair service.
-  - `faq`: Customer asks about repair prices, turnaround times, warranty, or lab policies.
-  - `other`: Customer greetings or inquiries unrelated to repair services.
-- Define `RepairState` using `TypedDict` to track message content, detected intent, and generated reply.
+  - `booking`: Customer wants to schedule or book a pet grooming service.
+  - `faq`: Customer asks about grooming prices, session durations, policies, or studio timings.
+  - `other`: Customer greetings or inquiries unrelated to pet care services.
+- Define `StudioState` using `TypedDict` to track message content, detected intent, and generated reply.
 - Construct specialized sub-agents:
   - `faq_agent`: Equipped with `search_faq`, `get_price`, and `is_open`.
   - `booking_agent`: Equipped with `get_price` and `log_booking`.
@@ -18,7 +20,7 @@ This notebook demonstrates building an end-to-end multi-agent message classifica
   - Add conditional edges based on intent routing.
 - Compile and stream state updates through the graph.
 - Visualize the architecture using Mermaid graph diagrams.
-- Test routing across diverse customer scenarios (doorstep inquiries, repair bookings, greetings, warranty checks).
+- Test routing across diverse customer scenarios (doorstep pickup inquiries, grooming bookings, greetings, coat-care policy checks).
 
 ## Requirements
 - Google Colab or Jupyter.
@@ -36,4 +38,4 @@ This notebook demonstrates building an end-to-end multi-agent message classifica
 You will understand how to orchestrate complex agentic systems as state machines using LangGraph, classifying user inputs and dispatching tasks to dedicated specialized sub-agents and toolsets.
 
 ## Notes
-The routing nodes and state structure can be customized or extended with additional intents (e.g., technician escalation, order status tracking).
+The routing nodes and state structure can be customized or extended with additional intents (e.g., groomer escalation, appointment status tracking).

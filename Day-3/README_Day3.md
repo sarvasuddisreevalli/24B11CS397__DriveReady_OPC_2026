@@ -1,7 +1,9 @@
 # Agentic AI — Day 3
 
+**Author:** Sreevalli Sarvasuddi (`24B11CS397`)
+
 ## Overview
-This notebook demonstrates building a structured repair assistant chain for **NovaTech Device Repair Lab** using LangChain's expression language (LCEL), prompt templates, and conversational memory, followed by automated CSV-based response evaluation.
+This notebook demonstrates building a structured pet-care assistant chain for **ZenPaws Pet Care Studio** using LangChain's expression language (LCEL), prompt templates, and conversational memory, followed by automated CSV-based response evaluation.
 
 ## What you'll work on
 - Install and configure `langchain` and `langchain-groq`.
@@ -28,4 +30,4 @@ This notebook demonstrates building a structured repair assistant chain for **No
 You will master composing LCEL chains with prompt templates and memory placeholders, along with creating lightweight evaluation suites to benchmark LLM outputs against required facts.
 
 ## Notes
-The `test.csv` suite tests key repair policies (warranty duration, battery pricing, screen pricing, diagnostics). You can add additional rows to test more scenarios.
+The `test.csv` suite tests key studio policies (coat-care guarantee, bath & brush pricing, full grooming pricing, wellness checks, and session duration). You can add additional rows to test more scenarios.
